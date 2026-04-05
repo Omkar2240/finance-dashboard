@@ -1,36 +1,157 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Finance Dashboard
+
+A personal finance tracking dashboard built with Next.js 16 and React 19. Track your income, expenses and see where your money goes.
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
+![React](https://img.shields.io/badge/React-19-blue)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)
+
+## Features
+
+- **Dashboard Overview** - See your total balance, income and expenses at a glance
+- **Transaction Management** - Add, edit and delete transactions (admin only)
+- **Charts & Visualizations** - Balance trend line chart and spending breakdown pie chart
+- **Dark Mode** - Toggle between light, dark and system themes
+- **Data Persistance** - All data saved to local storage automaticaly
+- **Export Data** - Download your transactions as CSV or JSON
+- **Advanced Filtering** - Filter by date range, category, type and search
+- **Grouping** - Group transactions by category, type or month
+- **Role Based Access** - Admin and viewer roles with diffrent permissions
+
+## Tech Stack
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS v4
+- shadcn/ui components
+- Recharts for charts
+- Zustand for state managment
+- next-themes for dark mode
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+
+- Node.js 18+
+- pnpm (recommended) or npm
+
+### Instalation
+
+1. Clone the repo
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/omkar2240/finance-dashboard.git
+cd finance-dashboard/finance-dashboard-ui
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Install dependancies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+3. Run development server
 
-## Learn More
+```bash
+pnpm dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+4. Open [http://localhost:3000](http://localhost:3000)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/                 # Next.js app router pages
+├── components/
+│   ├── dashboard/       # Dashboard specific components
+│   ├── transactions/    # Transaction table and forms
+│   └── ui/              # shadcn ui components
+├── data/                # Mock data
+├── lib/                 # Utility functions and API
+├── providers/           # React context providers
+├── store/               # Zustand stores
+└── types/               # TypeScript type defintions
+```
 
-## Deploy on Vercel
+## Key Components
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Dashboard
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `SummaryCard` - Displays balance, income, expense totals
+- `BalanceTrendChart` - Line chart showing balance over time
+- `SpendingBreakdownChart` - Pie chart of expenses by category
+- `InsightsSection` - AI generated insights (coming soon)
+
+### Transactions
+
+- `TransactionsTable` - Main table with sorting, filtering, grouping
+- `TransactionFormDialog` - Add/edit transaction modal
+- `DeleteConfirmDialog` - Confirmation before deleting
+
+## Usage
+
+### Adding Transactions
+
+1. Make sure your in Admin mode (toggle in sidebar)
+2. Click "Add Transaction" button
+3. Fill in the details and save
+
+### Exporting Data
+
+1. Go to transactions section
+2. Apply any filters you want
+3. Click "Export" dropdown
+4. Choose CSV or JSON format
+
+### Filtering & Grouping
+
+- Use the search box to find specific transactions
+- Filter by type (income/expense) or category
+- Select date range (week, month, quarter, year)
+- Group by category, type or month to see subtotals
+
+## Configuration
+
+The app uses local storage for data persistance. Data is stored under these keys:
+
+- `finance-transactions` - All transaction data
+- `finance-role` - Current user role (admin/viewer)
+
+To reset to mock data, you can clear local storage or use the reset function in the store.
+
+## Scripts
+
+| Command       | Desription              |
+| ------------- | ----------------------- |
+| `pnpm dev`    | Start dev server        |
+| `pnpm build`  | Build for production    |
+| `pnpm start`  | Start production server |
+| `pnpm lint`   | Run Biome linter        |
+| `pnpm format` | Format code with Biome  |
+
+## Known Issues
+
+- Charts might flicker on first load due to hydration (working on fix)
+- Date range filter uses current date, so mock data might not show for "Last Week"
+
+## Roadmap
+
+- [ ] Add recurirng transactions
+- [ ] Budget tracking and alerts
+- [ ] Import from CSV/bank statements
+- [ ] Multi currency support
+- [ ] Mobile app with React Native
+
+## Contributing
+
+Pull requests are welcome! For major changes please open an issue first to disucss what you would like to change.
+
+## License
+
+MIT
+
+---
+
+Made with ☕ and lots of debugging
